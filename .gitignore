@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.env
+venv/
+*.db
+test_vaani.db
+backend/data/audio_enrollments/*
+!backend/data/audio_enrollments/.gitkeep
+
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+*.local
+
+# Pytest
+.pytest_cache/

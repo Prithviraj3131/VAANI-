@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-feature-settings: 'liga';
+}
+
+@keyframes orbBreathe {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(74, 93, 35, 0.25); }
+  50% { transform: scale(1.04); box-shadow: 0 0 0 18px rgba(74, 93, 35, 0); }
+}
+
+@keyframes orbListen {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
+  50% { transform: scale(1.08); box-shadow: 0 0 0 26px rgba(16, 185, 129, 0); }
+}
+
+@keyframes orbSpeak {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(184, 207, 136, 0.45); }
+  50% { transform: scale(1.06); box-shadow: 0 0 0 22px rgba(184, 207, 136, 0); }
+}
+
+.orb-idle {
+  animation: orbBreathe 3.2s ease-in-out infinite;
+}
+
+.orb-listening {
+  animation: orbListen 1.4s ease-in-out infinite;
+}
+
+.orb-speaking {
+  animation: orbSpeak 1.1s ease-in-out infinite;
+}
+
+@keyframes voiceBar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.voice-bar {
+  transform-origin: center;
+  animation: voiceBar 1.1s ease-in-out infinite;
+}
+
+.voice-bar-paused {
+  animation: none;
+  transform: scaleY(0.45);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #D4D5C8;
+  border-radius: 9999px;
+}

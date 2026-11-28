@@ -1,0 +1,23 @@
+version: "3.9"
+
+services:
+  vaani-backend:
+    build: ./backend
+    container_name: vaani-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DISABLE_SQLALCHEMY_CEXT=1
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - GROQ_API_KEY=${GROQ_API_KEY:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    volumes:
+      - ./backend/data:/app/data
+
+  vaani-frontend:
+    build: ./frontend
+    container_name: vaani-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - vaani-backend

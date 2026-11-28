@@ -1,0 +1,9 @@
+{
+  "appId": "com.vaani.krishi",
+  "appName": "VAANI",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  }
+}

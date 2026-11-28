@@ -1,0 +1,25 @@
+{
+  "name": "VAANI — Agricultural AI Companion",
+  "short_name": "VAANI",
+  "description": "Your Farm. Your Language. Your Voice. Multilingual voice-first AI companion for Indian farmers.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F7F6F0",
+  "theme_color": "#243B10",
+  "icons": [
+    {
+      "src": "/vaani-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/vaani-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

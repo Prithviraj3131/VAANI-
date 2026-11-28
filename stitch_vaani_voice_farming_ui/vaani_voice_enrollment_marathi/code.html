@@ -1,0 +1,338 @@
+<!DOCTYPE html><html lang="mr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vaani — Voice Enrollment (Marathi)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#2B6638',
+        'on-success': '#FFFFFF',
+        'warning': '#9A5B13',
+        'on-warning': '#FFFFFF',
+        'ink-black': '#1B1C17',
+        'olive-accent': '#4A5D23',
+        'light-primary': '#33450D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4A5D23',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#596246',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DDE7C3',
+        'light-on-secondary-container': '#171E08',
+        'light-tertiary': '#5A3059',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#744772',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#FBFAF1',
+        'light-on-background': '#1B1C17',
+        'light-surface': '#FBFAF1',
+        'light-surface-dim': '#DBDAD2',
+        'light-surface-bright': '#FBFAF1',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F4EB',
+        'light-surface-container': '#EFEEE6',
+        'light-surface-container-high': '#E9E8E0',
+        'light-surface-container-highest': '#E4E3DA',
+        'light-on-surface': '#1B1C17',
+        'light-surface-variant': '#E2E4D4',
+        'light-on-surface-variant': '#45483C',
+        'light-outline': '#76786B',
+        'light-outline-variant': '#C6C8B8',
+        'light-inverse-surface': '#1B1C17',
+        'light-inverse-on-surface': '#F2F1E8',
+        'light-inverse-primary': '#B8CF88',
+        'dark-primary': '#B8CF88',
+        'dark-on-primary': '#253600',
+        'dark-primary-container': '#4A5D23',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#C1CAA9',
+        'dark-on-secondary': '#2B331B',
+        'dark-secondary-container': '#444C32',
+        'dark-on-secondary-container': '#ECF5D1',
+        'dark-tertiary': '#EDB5E7',
+        'dark-on-tertiary': '#492149',
+        'dark-tertiary-container': '#744772',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#13140F',
+        'dark-on-background': '#E4E3DA',
+        'dark-surface': '#13140F',
+        'dark-surface-dim': '#13140F',
+        'dark-surface-bright': '#393A34',
+        'dark-surface-container-lowest': '#0D0F0A',
+        'dark-surface-container-low': '#1B1C17',
+        'dark-surface-container': '#1F201B',
+        'dark-surface-container-high': '#292A25',
+        'dark-surface-container-highest': '#343530',
+        'dark-on-surface': '#E4E3DA',
+        'dark-surface-variant': '#45483C',
+        'dark-on-surface-variant': '#C6C8B8',
+        'dark-outline': '#8F9284',
+        'dark-outline-variant': '#45483C',
+        'dark-inverse-surface': '#E4E3DA',
+        'dark-inverse-on-surface': '#1B1C17',
+        'dark-inverse-primary': '#52652A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="min-h-[884px] flex flex-col justify-between bg-light-surface text-light-on-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Minimal Top Bar -->
+    <header class="px-gutter-lg pt-gutter-lg pb-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="#back" aria-label="Go back" class="w-9 h-9 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-on-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Voice Setup</span>
+      </div>
+
+      <span data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+        Step 2 of 3
+      </span>
+    </header>
+
+    <!-- Main Minimal Content -->
+    <main class="flex-1 px-gutter-lg py-gutter-md flex flex-col gap-gutter-md">
+
+      <!-- Heading -->
+      <section class="flex flex-col gap-gutter-xs">
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface">Speak Your Profile</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          Read aloud once so Vaani learns your accent and pace.
+        </p>
+      </section>
+
+      <!-- Consent -->
+      <label class="rounded-xl bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-3 flex items-center gap-gutter-sm cursor-pointer">
+        <input id="consent-checkbox" type="checkbox" checked class="w-5 h-5 rounded-sm border-light-outline text-light-primary focus:ring-light-primary shrink-0">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+          I consent to record my voice for my farm profile.
+        </span>
+      </label>
+
+      <!-- Standardized Marathi Paragraph (Stepped Minimal Reader) -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">शेतकरी संवाद</h2>
+          <span id="part-indicator" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Part 1 of 6</span>
+        </header>
+
+        <div class="p-gutter-md rounded-lg bg-light-surface-container">
+          <p data-part="0" data-design-text-token="body-lg" class="enrollment-part font-body text-body-lg text-light-on-surface leading-relaxed">
+            माझे नाव __________ आहे. मी __________ गावात राहतो आणि शेती हा माझा मुख्य व्यवसाय आहे. माझ्याकडे दोन एकर जमीन आहे, ज्यामध्ये मी गहू, तांदूळ, ज्वारी, बाजरी, मका, ऊस आणि भाजीपाला पिकवतो. माझ्या शेतातील माती काळी, लाल किंवा मध्यम प्रकारची आहे. मी पिकांना योग्य वेळी पाणी देतो आणि हवामानाचा अंदाज घेऊन शेतीची कामे करतो.
+          </p>
+          <p data-part="1" data-design-text-token="body-lg" class="enrollment-part hidden font-body text-body-lg text-light-on-surface leading-relaxed">
+            मला पाऊस, तापमान, वाऱ्याचा वेग, जमिनीतील ओलावा आणि पाण्याची पातळी यांची माहिती हवी असते. माझ्या पिकांवर कीड किंवा रोग पडल्यास त्यावर योग्य उपाय काय करावा? कोणते खत वापरावे, किती प्रमाणात वापरावे आणि औषध फवारणी कधी करावी, हे मला समजावून सांगा.
+          </p>
+          <p data-part="2" data-design-text-token="body-lg" class="enrollment-part hidden font-body text-body-lg text-light-on-surface leading-relaxed">
+            आज सकाळी मी शेतात गेलो होतो. तिथे पिकांची पाने पिवळी पडलेली दिसली. काही झाडांची वाढ कमी झाली आहे. मला याचे कारण समजून घ्यायचे आहे. उद्या पाऊस पडणार आहे का? बाजारात कांदा, टोमॅटो, सोयाबीन आणि कापसाचे आजचे भाव किती आहेत?
+          </p>
+          <p data-part="3" data-design-text-token="body-lg" class="enrollment-part hidden font-body text-body-lg text-light-on-surface leading-relaxed">
+            माझ्या गावापासून कृषी केंद्र किती दूर आहे? मला जवळच्या बाजारपेठेची माहिती द्या. जर माझ्या शेतात पाण्याची कमतरता असेल, तर मी कोणती पिके घ्यावीत? कमी खर्चात जास्त उत्पादन कसे मिळवता येईल?
+          </p>
+          <p data-part="4" data-design-text-token="body-lg" class="enrollment-part hidden font-body text-body-lg text-light-on-surface leading-relaxed">
+            एक, दोन, तीन, चार, पाच, दहा, वीस, पन्नास आणि शंभर. सकाळी सहा वाजता, दुपारी बारा वाजता आणि संध्याकाळी सात वाजता मी शेतातील कामे करतो.
+          </p>
+          <p data-part="5" data-design-text-token="body-lg" class="enrollment-part hidden font-body text-body-lg text-light-on-surface leading-relaxed">
+            मला शेतीविषयी योग्य, सोपी आणि विश्वासार्ह माहिती हवी आहे. कृपया माझ्याशी माझ्या भाषेत बोला. मला एखादी गोष्ट समजली नाही, तर ती पुन्हा सोप्या शब्दांत समजावून सांगा. धन्यवाद!
+          </p>
+        </div>
+
+        <footer class="flex items-center justify-between gap-gutter-sm">
+          <button id="prev-part" type="button" class="px-gutter-md py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface">
+            Previous
+          </button>
+          <button id="next-part" type="button" class="px-gutter-md py-1.5 rounded-full bg-light-secondary-container font-label text-label-sm text-light-on-secondary-container">
+            Next part
+          </button>
+        </footer>
+      </article>
+
+      <!-- Minimal Recording Hub (Deep Black + Olive) -->
+      <section aria-label="Voice recording controls" class="rounded-xl bg-light-inverse-surface text-light-inverse-on-surface p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-light-inverse-primary" aria-hidden="true"></span>
+            <span id="rec-timer" data-design-text-token="title-lg" class="font-mono text-title-lg text-light-inverse-on-surface tabular-nums">00:00</span>
+            <span id="rec-status" data-design-text-token="label-sm" class="font-label text-label-sm text-light-surface-dim">Audio clear</span>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs">
+            <button id="play-btn" type="button" aria-label="Play back" class="w-9 h-9 rounded-full bg-light-surface-container-lowest text-light-on-surface flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">play_arrow</span>
+            </button>
+            <button id="retake-btn" type="button" aria-label="Retake" class="w-9 h-9 rounded-full bg-light-surface-container-lowest text-light-on-surface flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">refresh</span>
+            </button>
+          </div>
+        </div>
+
+        <button id="record-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mic</span>
+          <span id="record-label" data-design-text-token="label-lg">Start Recording</span>
+        </button>
+      </section>
+
+      <!-- Save / Delete -->
+      <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+        <button id="delete-profile-btn" type="button" class="px-gutter-md py-2.5 rounded-full text-light-error font-label text-label-sm">
+          Delete voice
+        </button>
+        <button id="save-profile-btn" type="button" class="flex-1 inline-flex items-center justify-center px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">
+          <span data-design-text-token="label-lg">Save Profile</span>
+        </button>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const parts = document.querySelectorAll('.enrollment-part');
+      const partIndicator = document.getElementById('part-indicator');
+      let idx = 0;
+
+      function showPart(i) {
+        idx = (i + parts.length) % parts.length;
+        parts.forEach(function (p, n) {
+          p.classList.toggle('hidden', n !== idx);
+        });
+        partIndicator.textContent = 'Part ' + (idx + 1) + ' of ' + parts.length;
+      }
+
+      document.getElementById('prev-part').addEventListener('click', function () { showPart(idx - 1); });
+      document.getElementById('next-part').addEventListener('click', function () { showPart(idx + 1); });
+
+      const consentBox = document.getElementById('consent-checkbox');
+      const recordBtn = document.getElementById('record-btn');
+      const recordLabel = document.getElementById('record-label');
+      const recStatus = document.getElementById('rec-status');
+      const recTimer = document.getElementById('rec-timer');
+      const retakeBtn = document.getElementById('retake-btn');
+
+      let recording = false;
+      let seconds = 0;
+      let interval = null;
+
+      function formatTime(sec) {
+        return String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+      }
+
+      consentBox.addEventListener('change', function () {
+        recordBtn.disabled = !consentBox.checked;
+        recordBtn.classList.toggle('opacity-40', !consentBox.checked);
+      });
+
+      recordBtn.addEventListener('click', function () {
+        if (!consentBox.checked) return;
+        recording = !recording;
+        recordLabel.textContent = recording ? 'Stop Recording' : 'Start Recording';
+        recStatus.textContent = recording ? 'Recording...' : 'Sample ready';
+        if (recording) {
+          interval = setInterval(function () {
+            seconds += 1;
+            recTimer.textContent = formatTime(seconds);
+          }, 1000);
+        } else if (interval) {
+          clearInterval(interval);
+        }
+      });
+
+      retakeBtn.addEventListener('click', function () {
+        recording = false;
+        if (interval) clearInterval(interval);
+        seconds = 0;
+        recTimer.textContent = '00:00';
+        recordLabel.textContent = 'Start Recording';
+        recStatus.textContent = 'Audio clear';
+      });
+    })();
+  </script>
+
+
+</body></html>
