@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Volume2, Navigation, TrendingUp, Calculator } from 'lucide-react';
 import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip } from 'recharts';
-import { mandiService, ttsService } from '../services/api';
+import { mandiService, ttsService, getBackendOrigin } from '../services/api';
 
 export default function MandiAnalyticsView({ onVoiceAsk }) {
   const [commodity, setCommodity] = useState('Onion');
@@ -56,7 +56,7 @@ export default function MandiAnalyticsView({ onVoiceAsk }) {
     try {
       const res = await ttsService.synthesize({ text, language: 'mr' });
       if (res.audio_url && !res.fallback_to_browser) {
-        const audio = new Audio(`http://localhost:8000${res.audio_url}`);
+        const audio = new Audio(`${getBackendOrigin()}${res.audio_url}`);
         audio.onended = () => setIsListeningSpeech(false);
         audio.onerror = () => setIsListeningSpeech(false);
         await audio.play();

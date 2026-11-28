@@ -1,12 +1,30 @@
 import axios from 'axios';
 
-const API_BASE = 'http://127.0.0.1:8000/api';
+const DEFAULT_LAN_ORIGIN = 'http://10.61.101.56:8000';
+
+export function getBackendOrigin() {
+  const saved = localStorage.getItem('vaani_backend_url');
+  if (saved && saved.trim()) return saved.trim().replace(/\/+$/, '');
+  const isNative = typeof window !== 'undefined' && Boolean(window.Capacitor?.isNativePlatform?.());
+  return isNative ? DEFAULT_LAN_ORIGIN : 'http://127.0.0.1:8000';
+}
+
+export function setBackendOrigin(url) {
+  const clean = (url || '').trim().replace(/\/+$/, '');
+  if (clean) {
+    localStorage.setItem('vaani_backend_url', clean);
+  } else {
+    localStorage.removeItem('vaani_backend_url');
+  }
+}
 
 const api = axios.create({
-  baseURL: API_BASE,
+  baseURL: `${getBackendOrigin()}/api`,
 });
 
 api.interceptors.request.use((config) => {
+  config.baseURL = `${getBackendOrigin()}/api`;
+  config.headers['ngrok-skip-browser-warning'] = 'true';
   const token = localStorage.getItem('vaani_token');
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
@@ -22,7 +40,7 @@ api.interceptors.response.use(
       originalReq._retry = true;
       try {
         localStorage.removeItem('vaani_token');
-        const loginRes = await axios.post(`${API_BASE}/auth/login`, {
+        const loginRes = await axios.post(`${getBackendOrigin()}/api/auth/login`, {
           phone: '9822012345',
           password: 'farmer123',
         });

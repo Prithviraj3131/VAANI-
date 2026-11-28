@@ -3,7 +3,7 @@ import { CloudRain, Wind, Droplets, Thermometer, Volume2, VolumeX, Camera, Sprou
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip } from 'recharts';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { weatherService, cropService, ttsService } from '../services/api';
+import { weatherService, cropService, ttsService, getBackendOrigin } from '../services/api';
 
 export default function FarmAndWeatherView({ currentLanguage = 'mr' }) {
   const [subTab, setSubTab] = useState('weather'); // 'weather' | 'crop' | 'map'
@@ -80,7 +80,7 @@ export default function FarmAndWeatherView({ currentLanguage = 'mr' }) {
     try {
       const res = await ttsService.synthesize({ text, language: currentLanguage });
       if (res.audio_url && !res.fallback_to_browser) {
-        const a = new Audio(`http://127.0.0.1:8000${res.audio_url}`);
+        const a = new Audio(`${getBackendOrigin()}${res.audio_url}`);
         a.onended = () => setIsPlaying(false);
         a.onerror = () => setIsPlaying(false);
         await a.play();

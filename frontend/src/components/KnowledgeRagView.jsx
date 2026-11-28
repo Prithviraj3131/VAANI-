@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { BookOpen, Search, Plus, Volume2, ShieldCheck, FileText, Sparkles } from 'lucide-react';
-import { knowledgeService, ttsService } from '../services/api';
+import { knowledgeService, ttsService, getBackendOrigin } from '../services/api';
 
 export default function KnowledgeRagView({ currentLanguage = 'mr' }) {
   const [query, setQuery] = useState('');
@@ -73,7 +73,7 @@ export default function KnowledgeRagView({ currentLanguage = 'mr' }) {
     try {
       const res = await ttsService.synthesize({ text, language: currentLanguage });
       if (res.audio_url && !res.fallback_to_browser) {
-        const a = new Audio(`http://127.0.0.1:8000${res.audio_url}`);
+        const a = new Audio(`${getBackendOrigin()}${res.audio_url}`);
         a.onended = () => setIsSpeaking(false);
         a.onerror = () => setIsSpeaking(false);
         await a.play();

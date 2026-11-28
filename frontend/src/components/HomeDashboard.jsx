@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Mic, Volume2, ArrowRight, Edit3, Check, X, Gauge, Send, PhoneOff, TrendingUp, CloudRain, Sparkles, AlertCircle, RotateCcw, MapPin, Navigation } from 'lucide-react';
-import { asrService, ttsService, voiceService, chatService, mandiService, weatherService } from '../services/api';
+import { asrService, ttsService, voiceService, chatService, mandiService, weatherService, getBackendOrigin } from '../services/api';
 import { t } from '../utils/i18n';
 
 export default function HomeDashboard({
@@ -165,7 +165,7 @@ export default function HomeDashboard({
 
     if (turn.tts?.audio_url && !turn.tts.fallback_to_browser) {
       if (audioPlayerRef.current) audioPlayerRef.current.pause();
-      const audio = new Audio(`http://127.0.0.1:8000${turn.tts.audio_url}`);
+      const audio = new Audio(`${getBackendOrigin()}${turn.tts.audio_url}`);
       audioPlayerRef.current = audio;
       audio.onended = onSpeechFinished;
       audio.onerror = () => speakWithBrowserFallback(turn.assistant.reply, turn.tts.language, turn.tts.speed_factor, onSpeechFinished);
@@ -419,7 +419,8 @@ export default function HomeDashboard({
     setIsLiveSession(true);
 
     try {
-      const ws = new WebSocket('ws://127.0.0.1:8000/api/voice/ws/live');
+      const wsUrl = getBackendOrigin().replace(/^http/, 'ws') + '/api/voice/ws/live';
+      const ws = new WebSocket(wsUrl);
       ws.onmessage = (event) => {
         const data = JSON.parse(event.data);
         if (!data.error) handleAssistantResponse(data);

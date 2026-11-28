@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { AudioWaveform, Phone, Lock, User, ArrowRight, Globe, AlertCircle, Sparkles, Volume2, VolumeX } from 'lucide-react';
-import { authService, farmerService } from '../services/api';
+import { authService, farmerService, getBackendOrigin, setBackendOrigin } from '../services/api';
 
 const VOICE_PROMPTS = {
   mr: 'वाणीमध्ये तुमचे स्वागत आहे. तुमची भाषा निवडा आणि नवीन शेतकरी खाते तयार करण्यासाठी तुमचे नाव, मोबाईल नंबर आणि पासवर्ड टाका.',
@@ -17,6 +17,8 @@ export default function LoginPage({ onAuthSuccess, currentLanguage = 'mr', onLan
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [voiceOverlayOn, setVoiceOverlayOn] = useState(true);
+  const [showServerConfig, setShowServerConfig] = useState(false);
+  const [serverUrl, setServerUrl] = useState(() => getBackendOrigin());
 
   const speakOnboardingOverlay = (lang) => {
     if (!voiceOverlayOn || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
@@ -284,6 +286,38 @@ export default function LoginPage({ onAuthSuccess, currentLanguage = 'mr', onLan
               <Sparkles size={14} />
               <span>Quick Demo Login (Ramesh Kadam — Nashik)</span>
             </button>
+
+            <div className="text-center pt-1">
+              <button
+                type="button"
+                onClick={() => setShowServerConfig((v) => !v)}
+                className="text-[11px] font-mono text-[#5F6652] hover:text-[#243B10] underline"
+              >
+                Server: {getBackendOrigin()} • Change
+              </button>
+              {showServerConfig && (
+                <div className="mt-2 flex gap-1.5">
+                  <input
+                    type="text"
+                    value={serverUrl}
+                    onChange={(e) => setServerUrl(e.target.value)}
+                    placeholder="http://10.61.101.56:8000"
+                    className="flex-1 px-3 py-1.5 rounded-xl bg-[#F7F6F0] border border-[#E6E5DC] text-xs font-mono focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setBackendOrigin(serverUrl);
+                      setShowServerConfig(false);
+                      setError('');
+                    }}
+                    className="px-3 py-1.5 rounded-xl bg-[#243B10] text-white text-xs font-label font-semibold"
+                  >
+                    Save
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </div>
