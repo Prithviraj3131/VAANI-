@@ -18,3 +18,6 @@ frontend/.env
 
 # Pytest
 .pytest_cache/
+
+# Backend data directory
+backend/data/transcriptions
