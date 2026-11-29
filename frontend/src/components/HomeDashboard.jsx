@@ -70,9 +70,12 @@ export default function HomeDashboard({
 
   useEffect(() => {
     const primaryCrop = farmerContext?.primary_crops?.[0]?.split('(')[0]?.trim() || 'Onion';
+    const locParts = (farmerContext?.location || '').split(',').map((s) => s.trim()).filter(Boolean);
+    const activeDistrict = locParts.length >= 2 ? locParts[locParts.length - 2] : locParts[0] || 'Nashik';
+    const activeState = locParts.length >= 3 ? locParts[locParts.length - 1] : 'Maharashtra';
     Promise.all([
-      mandiService.compare(primaryCrop, 50).catch(() => null),
-      mandiService.getTrends('Maharashtra APMC', 7, primaryCrop).catch(() => null),
+      mandiService.compare(primaryCrop, 50, activeDistrict, activeState).catch(() => null),
+      mandiService.getTrends(`${activeDistrict} APMC`, 7, primaryCrop, activeDistrict, activeState).catch(() => null),
       weatherService.getCurrent().catch(() => null),
     ]).then(([mRes, tRes, wRes]) => {
       if (mRes?.markets?.[0]) {

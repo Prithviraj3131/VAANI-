@@ -23,6 +23,7 @@ def compare_mandis(
     quantity_qtl: float = Query(50.0, ge=1.0),
     other_cost_per_qtl: float = Query(0.0, ge=0.0),
     state: str = Query("Maharashtra"),
+    district: Optional[str] = Query(None),
     db: Session = Depends(get_db),
 ):
     return MandiService.compare_nearby_mandis(
@@ -31,6 +32,7 @@ def compare_mandis(
         quantity_qtl=quantity_qtl,
         other_cost_per_qtl=other_cost_per_qtl,
         state=state,
+        district=district,
     )
 
 
@@ -40,12 +42,14 @@ def get_mandi_trends(
     days: int = Query(30, ge=7, le=90),
     commodity: str = Query("Onion"),
     state: str = Query("Maharashtra"),
+    district: Optional[str] = Query(None),
 ):
     return MandiService.get_price_trends(
         market_name=market_name,
         days=days,
         commodity=commodity,
         state=state,
+        district=district,
     )
 
 

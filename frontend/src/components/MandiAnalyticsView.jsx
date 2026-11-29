@@ -3,7 +3,7 @@ import { Volume2, Navigation, TrendingUp, Calculator } from 'lucide-react';
 import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip } from 'recharts';
 import { mandiService, ttsService, getBackendOrigin } from '../services/api';
 
-export default function MandiAnalyticsView({ onVoiceAsk }) {
+export default function MandiAnalyticsView({ farmerContext, onVoiceAsk }) {
   const [commodity, setCommodity] = useState('Onion');
   const [timeframe, setTimeframe] = useState('30D');
   const [isListeningSpeech, setIsListeningSpeech] = useState(false);
@@ -17,16 +17,21 @@ export default function MandiAnalyticsView({ onVoiceAsk }) {
   const [isLoading, setIsLoading] = useState(false);
   const [disclaimer, setDisclaimer] = useState('');
 
+  // Extract district and state from farmerContext.location (e.g. "Lasalgaon, Nashik, Maharashtra")
+  const locParts = (farmerContext?.location || '').split(',').map((s) => s.trim()).filter(Boolean);
+  const activeDistrict = locParts.length >= 2 ? locParts[locParts.length - 2] : locParts[0] || 'Nashik';
+  const activeState = locParts.length >= 3 ? locParts[locParts.length - 1] : 'Maharashtra';
+
   useEffect(() => {
     loadMandiData();
-  }, [commodity, timeframe, quantityQtl]);
+  }, [commodity, timeframe, quantityQtl, activeDistrict, activeState]);
 
   const loadMandiData = async () => {
     setIsLoading(true);
     try {
       const [compRes, trendRes] = await Promise.all([
-        mandiService.compare(commodity, quantityQtl),
-        mandiService.getTrends('Maharashtra APMC', timeframe === '30D' ? 30 : 7, commodity),
+        mandiService.compare(commodity, quantityQtl, activeDistrict, activeState),
+        mandiService.getTrends(`${activeDistrict} APMC`, timeframe === '30D' ? 30 : 7, commodity, activeDistrict, activeState),
       ]);
       if (compRes?.markets) {
         setMarkets(compRes.markets);

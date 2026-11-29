@@ -245,17 +245,17 @@ export const chatService = {
 };
 
 export const mandiService = {
-  compare: async (commodity = 'Onion', quantityQtl = 50) => {
-    const res = await api.get('/mandi/compare', {
-      params: { commodity, quantity_qtl: quantityQtl },
-    });
+  compare: async (commodity = 'Onion', quantityQtl = 50, district = null, state = 'Maharashtra') => {
+    const params = { commodity, quantity_qtl: quantityQtl, state };
+    if (district) params.district = district;
+    const res = await api.get('/mandi/compare', { params });
     return res.data;
   },
 
-  getTrends: async (marketName = 'Lasalgaon APMC', days = 30, commodity = 'Onion') => {
-    const res = await api.get('/mandi/trends', {
-      params: { market_name: marketName, days, commodity },
-    });
+  getTrends: async (marketName = 'Lasalgaon APMC', days = 30, commodity = 'Onion', district = null, state = 'Maharashtra') => {
+    const params = { market_name: marketName, days, commodity, state };
+    if (district) params.district = district;
+    const res = await api.get('/mandi/trends', { params });
     return res.data;
   },
 

@@ -166,7 +166,13 @@ def get_mandi_map_locations(
     if profile.primary_crops and len(profile.primary_crops) > 0:
         primary_crop = profile.primary_crops[0].split("(")[0].strip() or "Onion"
 
-    comp = MandiService.compare_nearby_mandis(db, commodity=primary_crop, quantity_qtl=50.0)
+    comp = MandiService.compare_nearby_mandis(
+        db,
+        commodity=primary_crop,
+        quantity_qtl=50.0,
+        state=profile.state or "Maharashtra",
+        district=district,
+    )
     mapped_mandis = []
     for idx, m in enumerate(comp.get("markets", [])[:8]):
         m_dist = m.get("district", "Nashik")

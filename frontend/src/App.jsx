@@ -133,6 +133,7 @@ export default function App() {
 
         {activeTab === 'mandi' && (
           <MandiAnalyticsView
+            farmerContext={farmerContext}
             onBack={() => setActiveTab('voice')}
             onVoiceAsk={() => setActiveTab('voice')}
           />

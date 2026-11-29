@@ -58,13 +58,20 @@ class MandiService:
         return None
 
     @staticmethod
-    def fetch_live_mandi_feed(commodity: str = "Onion", state: str = "Maharashtra") -> Optional[Dict[str, Any]]:
+    def fetch_live_mandi_feed(
+        commodity: str = "Onion",
+        state: str = "Maharashtra",
+        district: Optional[str] = None,
+    ) -> Optional[Dict[str, Any]]:
         """
-        Fetches live APMC market prices & daily trend data (with 15-min cache):
+        Fetches live APMC market prices & daily trend data (with 15-min cache)
+        tailored to the farmer's selected state & district:
         1. data.gov.in AGMARKNET API (if DATA_GOV_IN_API_KEY is set)
-        2. Live KisanDeals AGMARKNET feed (keyless, real Maharashtra APMC prices & daily series)
+        2. Live KisanDeals AGMARKNET feed
+        3. Cloud-resilient SerpApi Google Search + Gemini APMC extraction
         """
-        cache_key = f"{state.lower()}:{commodity.lower()}"
+        dist_clean = (district or "").strip()
+        cache_key = f"{state.lower()}:{(dist_clean or 'all').lower()}:{commodity.lower()}"
         cached = _MANDI_LIVE_CACHE.get(cache_key)
         if cached and (time.time() - cached[0]) < 900:
             return cached[1]
@@ -168,6 +175,11 @@ class MandiService:
                             })
 
                 if markets or trends:
+                    if dist_clean and markets:
+                        # Prioritize markets matching the farmer's district first
+                        markets.sort(
+                            key=lambda m: (0 if dist_clean.lower() in (m.get("district") or "").lower() or dist_clean.lower() in (m.get("market_name") or "").lower() else 1)
+                        )
                     payload = {
                         "markets": markets[:8],
                         "trends": trends,
@@ -183,18 +195,27 @@ class MandiService:
             import json
             from app.services.web_search_service import WebSearchService
 
-            web_hits = WebSearchService.search_web(f"{commodity} mandi price today {state} APMC quintal", max_results=4)
+            loc_hint = f"{dist_clean} {state}".strip() if dist_clean else state
+            web_hits = WebSearchService.search_web(f"{commodity} mandi price today {loc_hint} APMC quintal", max_results=8)
+            if len(web_hits) < 4:
+                web_hits.extend(
+                    WebSearchService.search_web(
+                        f"{commodity} rate today near {loc_hint} APMC market",
+                        max_results=6,
+                    )
+                )
             if web_hits and settings.GEMINI_API_KEY:
-                snippets = "\n".join([f"- {w['title']}: {w['snippet']}" for w in web_hits])
+                snippets = "\n".join([f"- {w['title']}: {w['snippet']}" for w in web_hits[:10]])
                 prompt = (
-                    f"Extract up to 5 real {state} APMC markets for {commodity} (in Rs per quintal) from these live search results. "
+                    f"Extract up to 8 real APMC markets in or near {loc_hint} for {commodity} (in Rs per quintal) from these live search results. "
+                    f"Prioritize markets in {dist_clean or state} and nearby districts in {state}. "
                     f"Return ONLY a JSON array of objects with keys: market_name, district, min_price, max_price, modal_price (numbers in Rs/quintal). "
                     f"If a price is in Rs/kg, multiply by 100.\n\n{snippets}"
                 )
                 g_resp = requests.post(
                     f"https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent?key={settings.GEMINI_API_KEY}",
                     json={"contents": [{"parts": [{"text": prompt}]}]},
-                    timeout=8,
+                    timeout=9,
                 )
                 if g_resp.status_code == 200:
                     raw = g_resp.json()["candidates"][0]["content"]["parts"][0]["text"]
@@ -202,7 +223,7 @@ class MandiService:
                     if m:
                         parsed = json.loads(m.group(0))
                         markets = []
-                        for idx, item in enumerate(parsed[:6]):
+                        for idx, item in enumerate(parsed[:8]):
                             modal_p = float(item.get("modal_price") or 0)
                             if modal_p <= 0:
                                 continue
@@ -256,14 +277,13 @@ class MandiService:
         quantity_qtl: float = 50.0,
         other_cost_per_qtl: float = 0.0,
         state: str = "Maharashtra",
+        district: Optional[str] = None,
     ) -> Dict[str, Any]:
         """
-        Compares nearby APMCs using live AGMARKNET/KisanDeals feed (or local DB fallback)
-        and exact financial formulas:
-        Gross Revenue = Modal Price × Quantity
-        Estimated Net Revenue = Gross Revenue − Transportation Cost − Handling Cost − Other Entered Costs
+        Compares nearby APMCs using live AGMARKNET/KisanDeals/SerpApi feed (or local DB fallback)
+        tailored to the farmer's district & state.
         """
-        live_feed = MandiService.fetch_live_mandi_feed(commodity=commodity, state=state)
+        live_feed = MandiService.fetch_live_mandi_feed(commodity=commodity, state=state, district=district)
         comparisons = []
 
         if live_feed and live_feed.get("markets"):
@@ -340,9 +360,10 @@ class MandiService:
         days: int = 30,
         commodity: str = "Onion",
         state: str = "Maharashtra",
+        district: Optional[str] = None,
     ) -> Dict[str, Any]:
         """Returns live 7D or 30D historical price trend series for Recharts (with offline sample fallback)."""
-        live_feed = MandiService.fetch_live_mandi_feed(commodity=commodity, state=state)
+        live_feed = MandiService.fetch_live_mandi_feed(commodity=commodity, state=state, district=district)
         if live_feed and live_feed.get("trends"):
             raw_trends = list(reversed(live_feed["trends"][:(7 if days <= 7 else 15)]))
             series = []
