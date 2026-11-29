@@ -1,12 +1,15 @@
 import axios from 'axios';
 
-const DEFAULT_LAN_ORIGIN = 'http://10.61.101.56:8000';
+const DEFAULT_CLOUD_ORIGIN = 'https://vaani-backend-production-e4caaa0f.up.railway.app';
 
 export function getBackendOrigin() {
   const saved = localStorage.getItem('vaani_backend_url');
   if (saved && saved.trim()) return saved.trim().replace(/\/+$/, '');
+  if (import.meta.env.VITE_API_URL) return import.meta.env.VITE_API_URL.trim().replace(/\/+$/, '');
   const isNative = typeof window !== 'undefined' && Boolean(window.Capacitor?.isNativePlatform?.());
-  return isNative ? DEFAULT_LAN_ORIGIN : 'http://127.0.0.1:8000';
+  const host = typeof window !== 'undefined' ? window.location.hostname : '';
+  const isLocalBrowser = !isNative && (host === 'localhost' || host === '127.0.0.1');
+  return isLocalBrowser ? 'http://127.0.0.1:8000' : DEFAULT_CLOUD_ORIGIN;
 }
 
 export function setBackendOrigin(url) {
