@@ -1,6 +1,9 @@
 name = "vaani-krishi"
 compatibility_date = "2026-04-01"
 
+[build]
+command = "npm run build"
+
 [assets]
 directory = "./dist"
 not_found_handling = "single-page-application"
