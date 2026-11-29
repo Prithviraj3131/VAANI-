@@ -144,6 +144,7 @@ export default function App() {
 
         {activeTab === 'enrollment' && (
           <VoiceEnrollmentView
+            currentLanguage={currentLanguage}
             onBack={() => setActiveTab('voice')}
             onComplete={() => {
               setActiveTab('voice');
