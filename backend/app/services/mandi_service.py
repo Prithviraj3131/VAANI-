@@ -104,79 +104,135 @@ class MandiService:
         url = f"https://www.kisandeals.com/mandiprices/{comm_slug}/{state_slug}/ALL"
         try:
             resp = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=7)
-            if resp.status_code != 200:
-                return None
-            rows = re.findall(r"<tr[^>]*>(.*?)</tr>", resp.text, re.S)
-            trends = []
-            markets = []
-            for row in rows:
-                cells = [
-                    re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", c)).strip()
-                    for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", row, re.S)
-                ]
-                cells = [c for c in cells if c]
-                if not cells:
-                    continue
+            if resp.status_code == 200:
+                rows = re.findall(r"<tr[^>]*>(.*?)</tr>", resp.text, re.S)
+                trends = []
+                markets = []
+                for row in rows:
+                    cells = [
+                        re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", c)).strip()
+                        for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", row, re.S)
+                    ]
+                    cells = [c for c in cells if c]
+                    if not cells:
+                        continue
 
-                # Daily trend row: ['28/11/2026', '₹2,762', '₹2,600', '₹2,925', '₹286']
-                if re.match(r"^\d{2}/\d{2}/\d{4}$", cells[0]) and len(cells) >= 4:
-                    avg_p = _parse_rupees(cells[1])
-                    min_p = _parse_rupees(cells[2])
-                    max_p = _parse_rupees(cells[3])
-                    if avg_p:
-                        trends.append({
-                            "raw_date": cells[0],
-                            "price": int(round(avg_p)),
-                            "min_price": int(round(min_p or avg_p * 0.85)),
-                            "max_price": int(round(max_p or avg_p * 1.15)),
-                        })
-                    continue
+                    # Daily trend row: ['28/11/2026', '₹2,762', '₹2,600', '₹2,925', '₹286']
+                    if re.match(r"^\d{2}/\d{2}/\d{4}$", cells[0]) and len(cells) >= 4:
+                        avg_p = _parse_rupees(cells[1])
+                        min_p = _parse_rupees(cells[2])
+                        max_p = _parse_rupees(cells[3])
+                        if avg_p:
+                            trends.append({
+                                "raw_date": cells[0],
+                                "price": int(round(avg_p)),
+                                "min_price": int(round(min_p or avg_p * 0.85)),
+                                "max_price": int(round(max_p or avg_p * 1.15)),
+                            })
+                        continue
 
-                # Market row: [desc, variety, market_name, district, state, min_rs, modal_rs, ...]
-                if len(cells) >= 7 and "APMC" in cells[2]:
-                    desc = cells[0]
-                    variety = cells[1]
-                    market_name = cells[2]
-                    district = cells[3]
-                    min_p = _parse_rupees(cells[5])
-                    modal_p = _parse_rupees(cells[6])
-                    max_p = _parse_rupees(cells[7]) if len(cells) > 7 else None
-                    # Try parsing range ₹min–₹max from description
-                    rng = re.search(r"range\s*₹([\d,]+)\s*[–-]\s*₹([\d,]+)", desc)
-                    if rng:
-                        min_p = min_p or _parse_rupees(rng.group(1))
-                        max_p = max_p or _parse_rupees(rng.group(2))
-                    dt_match = re.search(r"on\s+(\d{2}/\d{2}/\d{4})", desc)
-                    p_date = dt_match.group(1) if dt_match else date.today().isoformat()
+                    # Market row: [desc, variety, market_name, district, state, min_rs, modal_rs, ...]
+                    if len(cells) >= 7 and "APMC" in cells[2]:
+                        desc = cells[0]
+                        variety = cells[1]
+                        market_name = cells[2]
+                        district = cells[3]
+                        min_p = _parse_rupees(cells[5])
+                        modal_p = _parse_rupees(cells[6])
+                        max_p = _parse_rupees(cells[7]) if len(cells) > 7 else None
+                        rng = re.search(r"range\s*₹([\d,]+)\s*[–-]\s*₹([\d,]+)", desc)
+                        if rng:
+                            min_p = min_p or _parse_rupees(rng.group(1))
+                            max_p = max_p or _parse_rupees(rng.group(2))
+                        dt_match = re.search(r"on\s+(\d{2}/\d{2}/\d{4})", desc)
+                        p_date = dt_match.group(1) if dt_match else date.today().isoformat()
 
-                    if modal_p:
-                        idx = len(markets)
-                        markets.append({
-                            "id": 2000 + idx,
-                            "market_name": market_name,
-                            "district": district,
-                            "commodity": commodity.title(),
-                            "variety": variety,
-                            "arrival_quantity_tonnes": 0.0,
-                            "min_price_rs_qtl": round(min_p or modal_p * 0.8, 0),
-                            "max_price_rs_qtl": round(max_p or modal_p * 1.2, 0),
-                            "modal_price_rs_qtl": round(modal_p, 0),
-                            "distance_km": round(22.0 + (idx * 14.0), 1),
-                            "transport_cost_per_qtl": round(55.0 + (idx * 9.0), 1),
-                            "handling_cost_per_qtl": 25.0,
-                            "price_date": p_date,
-                            "data_source": "Live APMC Feed (AGMARKNET / KisanDeals)",
-                            "is_sample_data": False,
-                        })
+                        if modal_p:
+                            idx = len(markets)
+                            markets.append({
+                                "id": 2000 + idx,
+                                "market_name": market_name,
+                                "district": district,
+                                "commodity": commodity.title(),
+                                "variety": variety,
+                                "arrival_quantity_tonnes": 0.0,
+                                "min_price_rs_qtl": round(min_p or modal_p * 0.8, 0),
+                                "max_price_rs_qtl": round(max_p or modal_p * 1.2, 0),
+                                "modal_price_rs_qtl": round(modal_p, 0),
+                                "distance_km": round(22.0 + (idx * 14.0), 1),
+                                "transport_cost_per_qtl": round(55.0 + (idx * 9.0), 1),
+                                "handling_cost_per_qtl": 25.0,
+                                "price_date": p_date,
+                                "data_source": "Live APMC Feed (AGMARKNET / KisanDeals)",
+                                "is_sample_data": False,
+                            })
 
-            if markets or trends:
-                payload = {
-                    "markets": markets[:8],
-                    "trends": trends,
-                    "source": "Live APMC Feed (AGMARKNET / KisanDeals)",
-                }
-                _MANDI_LIVE_CACHE[cache_key] = (time.time(), payload)
-                return payload
+                if markets or trends:
+                    payload = {
+                        "markets": markets[:8],
+                        "trends": trends,
+                        "source": "Live APMC Feed (AGMARKNET / KisanDeals)",
+                    }
+                    _MANDI_LIVE_CACHE[cache_key] = (time.time(), payload)
+                    return payload
+        except Exception:
+            pass
+
+        # 3. Cloud-resilient fallback: SerpApi Google Search + Gemini structured APMC extraction
+        try:
+            import json
+            from app.services.web_search_service import WebSearchService
+
+            web_hits = WebSearchService.search_web(f"{commodity} mandi price today {state} APMC quintal", max_results=4)
+            if web_hits and settings.GEMINI_API_KEY:
+                snippets = "\n".join([f"- {w['title']}: {w['snippet']}" for w in web_hits])
+                prompt = (
+                    f"Extract up to 5 real {state} APMC markets for {commodity} (in Rs per quintal) from these live search results. "
+                    f"Return ONLY a JSON array of objects with keys: market_name, district, min_price, max_price, modal_price (numbers in Rs/quintal). "
+                    f"If a price is in Rs/kg, multiply by 100.\n\n{snippets}"
+                )
+                g_resp = requests.post(
+                    f"https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent?key={settings.GEMINI_API_KEY}",
+                    json={"contents": [{"parts": [{"text": prompt}]}]},
+                    timeout=8,
+                )
+                if g_resp.status_code == 200:
+                    raw = g_resp.json()["candidates"][0]["content"]["parts"][0]["text"]
+                    m = re.search(r"\[.*\]", raw, re.S)
+                    if m:
+                        parsed = json.loads(m.group(0))
+                        markets = []
+                        for idx, item in enumerate(parsed[:6]):
+                            modal_p = float(item.get("modal_price") or 0)
+                            if modal_p <= 0:
+                                continue
+                            min_p = float(item.get("min_price") or round(modal_p * 0.82))
+                            max_p = float(item.get("max_price") or round(modal_p * 1.18))
+                            markets.append({
+                                "id": 3000 + idx,
+                                "market_name": str(item.get("market_name", f"{state} APMC")),
+                                "district": str(item.get("district", state)),
+                                "commodity": commodity.title(),
+                                "variety": "FAQ",
+                                "arrival_quantity_tonnes": 0.0,
+                                "min_price_rs_qtl": round(min_p, 0),
+                                "max_price_rs_qtl": round(max_p, 0),
+                                "modal_price_rs_qtl": round(modal_p, 0),
+                                "distance_km": round(24.0 + (idx * 15.0), 1),
+                                "transport_cost_per_qtl": round(58.0 + (idx * 9.0), 1),
+                                "handling_cost_per_qtl": 25.0,
+                                "price_date": date.today().isoformat(),
+                                "data_source": "Live Web APMC Feed (Google / SerpApi)",
+                                "is_sample_data": False,
+                            })
+                        if markets:
+                            payload = {
+                                "markets": markets,
+                                "trends": [],
+                                "source": "Live Web APMC Feed (Google / SerpApi)",
+                            }
+                            _MANDI_LIVE_CACHE[cache_key] = (time.time(), payload)
+                            return payload
         except Exception:
             pass
         return None
