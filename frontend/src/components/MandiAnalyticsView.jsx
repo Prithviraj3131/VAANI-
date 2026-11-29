@@ -17,10 +17,9 @@ export default function MandiAnalyticsView({ farmerContext, onVoiceAsk }) {
   const [isLoading, setIsLoading] = useState(false);
   const [disclaimer, setDisclaimer] = useState('');
 
-  // Extract district and state from farmerContext.location (e.g. "Lasalgaon, Nashik, Maharashtra")
   const locParts = (farmerContext?.location || '').split(',').map((s) => s.trim()).filter(Boolean);
-  const activeDistrict = locParts.length >= 2 ? locParts[locParts.length - 2] : locParts[0] || 'Nashik';
-  const activeState = locParts.length >= 3 ? locParts[locParts.length - 1] : 'Maharashtra';
+  const activeDistrict = farmerContext?.district || (locParts.length >= 2 ? locParts[locParts.length - 2] : locParts[0]) || 'Nashik';
+  const activeState = farmerContext?.state || (locParts.length >= 2 ? locParts[locParts.length - 1] : 'Maharashtra');
 
   useEffect(() => {
     loadMandiData();
@@ -252,7 +251,7 @@ export default function MandiAnalyticsView({ farmerContext, onVoiceAsk }) {
 
             <button
               type="button"
-              onClick={() => window.open(`https://maps.google.com/?q=${encodeURIComponent(topMarketName + ' Maharashtra')}`, '_blank')}
+              onClick={() => window.open(`https://maps.google.com/?q=${encodeURIComponent(topMarketName + ' ' + activeState)}`, '_blank')}
               className="w-full py-3 rounded-full bg-[#B8CF88] text-[#161812] font-label text-sm font-semibold flex items-center justify-center gap-2 hover:bg-[#cbe09c] transition-colors"
             >
               <Navigation size={16} />

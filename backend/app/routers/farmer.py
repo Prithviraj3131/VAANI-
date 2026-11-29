@@ -140,6 +140,8 @@ def get_farmer_context(
         "full_name": current_user.full_name,
         "phone": current_user.phone,
         "location": f"{profile.village}, {profile.taluka}, {profile.district}, {profile.state}",
+        "district": profile.district,
+        "state": profile.state,
         "land_size_acres": profile.land_size_acres,
         "soil_type": profile.soil_type,
         "irrigation_type": profile.irrigation_type,
